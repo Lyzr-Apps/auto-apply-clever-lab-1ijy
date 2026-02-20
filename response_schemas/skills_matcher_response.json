@@ -1,0 +1,30 @@
+{
+  "agent_name": "Skills Matcher Agent",
+  "agent_id": "6998313027eb46003c48e8eb",
+  "description": "Compares user profile and resume against extracted job requirements; generates fit score and gap analysis",
+  "agent_type": "sub-agent",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "fit_score": { "type": "number" },
+          "matching_skills": { "type": "array", "items": { "type": "string" } },
+          "missing_skills": { "type": "array", "items": { "type": "string" } },
+          "strength_analysis": { "type": "string" },
+          "gap_recommendations": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": [
+          "fit_score", "matching_skills", "missing_skills",
+          "strength_analysis", "gap_recommendations"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

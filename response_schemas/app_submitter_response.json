@@ -1,0 +1,49 @@
+{
+  "agent_name": "Application Submitter Agent",
+  "agent_id": "6998315a27eb46003c48e905",
+  "description": "Prepares final auto-fill data fields formatted for form submission after user approval",
+  "agent_type": "independent",
+  "accessor": "json",
+  "has_module_outputs": true,
+  "module_outputs": {
+    "file_output": true,
+    "artifact_files": [
+      { "file_url": "https://example.com/file.pdf" }
+    ]
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "auto_fill_data": {
+            "type": "object",
+            "properties": {
+              "full_name": { "type": "string" },
+              "email": { "type": "string" },
+              "phone": { "type": "string" },
+              "linkedin": { "type": "string" },
+              "current_title": { "type": "string" },
+              "years_of_experience": { "type": "string" },
+              "education": { "type": "string" },
+              "skills_list": { "type": "string" }
+            },
+            "required": [
+              "full_name", "email", "phone", "linkedin",
+              "current_title", "years_of_experience", "education", "skills_list"
+            ],
+            "additionalProperties": false
+          },
+          "cover_letter": { "type": "string" },
+          "key_highlights": { "type": "array", "items": { "type": "string" } },
+          "additional_notes": { "type": "string" }
+        },
+        "required": ["auto_fill_data", "cover_letter", "key_highlights", "additional_notes"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "agent_name": "Job Application Manager",
+  "agent_id": "699831596845a1d1b8a2587b",
+  "description": "Coordinates job analysis, skills matching, and resume customization sub-agents; aggregates results into a complete application package for review",
+  "agent_type": "manager",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "job_analysis": {
+            "type": "object",
+            "properties": {
+              "role_title": { "type": "string" },
+              "company_name": { "type": "string" },
+              "company_info": { "type": "string" },
+              "required_skills": { "type": "array", "items": { "type": "string" } },
+              "preferred_skills": { "type": "array", "items": { "type": "string" } },
+              "responsibilities": { "type": "array", "items": { "type": "string" } },
+              "experience_level": { "type": "string" },
+              "education_requirements": { "type": "string" },
+              "location": { "type": "string" },
+              "work_type": { "type": "string" },
+              "salary_range": { "type": "string" },
+              "benefits": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": [
+              "role_title", "company_name", "company_info", "required_skills",
+              "preferred_skills", "responsibilities", "experience_level",
+              "education_requirements", "location", "work_type", "salary_range", "benefits"
+            ],
+            "additionalProperties": false
+          },
+          "skills_match": {
+            "type": "object",
+            "properties": {
+              "fit_score": { "type": "number" },
+              "matching_skills": { "type": "array", "items": { "type": "string" } },
+              "missing_skills": { "type": "array", "items": { "type": "string" } },
+              "strength_analysis": { "type": "string" },
+              "gap_recommendations": { "type": "array", "items": { "type": "string" } }
+            },
+            "required": [
+              "fit_score", "matching_skills", "missing_skills",
+              "strength_analysis", "gap_recommendations"
+            ],
+            "additionalProperties": false
+          },
+          "customized_resume": {
+            "type": "object",
+            "properties": {
+              "professional_summary": { "type": "string" },
+              "tailored_skills": { "type": "array", "items": { "type": "string" } },
+              "tailored_experience": { "type": "string" },
+              "keywords_added": { "type": "array", "items": { "type": "string" } },
+              "changes_summary": { "type": "string" },
+              "full_resume_text": { "type": "string" }
+            },
+            "required": [
+              "professional_summary", "tailored_skills", "tailored_experience",
+              "keywords_added", "changes_summary", "full_resume_text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": ["job_analysis", "skills_match", "customized_resume"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

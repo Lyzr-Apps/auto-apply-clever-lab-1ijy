@@ -1,0 +1,37 @@
+{
+  "agent_name": "Resume Customizer Agent",
+  "agent_id": "699831316b3b90a00be02534",
+  "description": "Tailors the user resume content, keywords, and summary to align with specific job listing requirements",
+  "agent_type": "sub-agent",
+  "accessor": "json",
+  "has_module_outputs": true,
+  "module_outputs": {
+    "file_output": true,
+    "artifact_files": [
+      { "file_url": "https://example.com/file.pdf" }
+    ]
+  },
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "professional_summary": { "type": "string" },
+          "tailored_skills": { "type": "array", "items": { "type": "string" } },
+          "tailored_experience": { "type": "string" },
+          "keywords_added": { "type": "array", "items": { "type": "string" } },
+          "changes_summary": { "type": "string" },
+          "full_resume_text": { "type": "string" }
+        },
+        "required": [
+          "professional_summary", "tailored_skills", "tailored_experience",
+          "keywords_added", "changes_summary", "full_resume_text"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

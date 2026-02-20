@@ -1,0 +1,43 @@
+{
+  "agent_name": "Application Tracker Agent",
+  "agent_id": "6998315a9001d9f46a0ef2cb",
+  "description": "Analyzes and summarizes application history, provides status insights, identifies follow-up opportunities",
+  "agent_type": "independent",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "total_applications": { "type": "number" },
+          "average_fit_score": { "type": "number" },
+          "status_breakdown": {
+            "type": "object",
+            "properties": {
+              "applied": { "type": "number" },
+              "follow_up": { "type": "number" },
+              "interview": { "type": "number" },
+              "rejected": { "type": "number" }
+            },
+            "required": ["applied", "follow_up", "interview", "rejected"],
+            "additionalProperties": false
+          },
+          "follow_up_recommendations": { "type": "array", "items": { "type": "string" } },
+          "pattern_analysis": { "type": "string" },
+          "weekly_trend": { "type": "string" },
+          "actionable_suggestions": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": [
+          "total_applications", "average_fit_score", "status_breakdown",
+          "follow_up_recommendations", "pattern_analysis", "weekly_trend",
+          "actionable_suggestions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

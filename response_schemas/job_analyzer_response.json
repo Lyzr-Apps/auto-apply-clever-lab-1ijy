@@ -1,0 +1,38 @@
+{
+  "agent_name": "Job Analyzer Agent",
+  "agent_id": "699831306845a1d1b8a25853",
+  "description": "Parses job listing URL or pasted description to extract role title, requirements, responsibilities, qualifications, and company info",
+  "agent_type": "sub-agent",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "response_format": {
+    "type": "json_schema",
+    "json_schema": {
+      "name": "AgentResponse",
+      "strict": true,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "role_title": { "type": "string" },
+          "company_name": { "type": "string" },
+          "company_info": { "type": "string" },
+          "required_skills": { "type": "array", "items": { "type": "string" } },
+          "preferred_skills": { "type": "array", "items": { "type": "string" } },
+          "responsibilities": { "type": "array", "items": { "type": "string" } },
+          "experience_level": { "type": "string" },
+          "education_requirements": { "type": "string" },
+          "location": { "type": "string" },
+          "work_type": { "type": "string" },
+          "salary_range": { "type": "string" },
+          "benefits": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": [
+          "role_title", "company_name", "company_info", "required_skills",
+          "preferred_skills", "responsibilities", "experience_level",
+          "education_requirements", "location", "work_type", "salary_range", "benefits"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

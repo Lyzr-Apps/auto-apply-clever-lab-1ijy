@@ -1,0 +1,55 @@
+{
+  "workflow": "JobApply AI",
+  "agents": {
+    "job_analyzer": {
+      "agent_id": "699831306845a1d1b8a25853",
+      "type": "sub-agent",
+      "provider": "perplexity",
+      "model": "sonar-pro"
+    },
+    "skills_matcher": {
+      "agent_id": "6998313027eb46003c48e8eb",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "rag_id": "699831003dc9e9e528255855"
+    },
+    "resume_customizer": {
+      "agent_id": "699831316b3b90a00be02534",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "rag_id": "699831003dc9e9e528255855",
+      "file_output": true
+    },
+    "manager": {
+      "agent_id": "699831596845a1d1b8a2587b",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "699831306845a1d1b8a25853",
+        "6998313027eb46003c48e8eb",
+        "699831316b3b90a00be02534"
+      ]
+    },
+    "app_submitter": {
+      "agent_id": "6998315a27eb46003c48e905",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "file_output": true
+    },
+    "app_tracker": {
+      "agent_id": "6998315a9001d9f46a0ef2cb",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    }
+  },
+  "knowledge_base": {
+    "rag_id": "699831003dc9e9e528255855",
+    "name": "user_resume_kb",
+    "rag_name": "userresumekb5278"
+  }
+}

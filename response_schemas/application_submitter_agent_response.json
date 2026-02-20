@@ -1,0 +1,50 @@
+{
+  "agent_name": "Application Submitter Agent",
+  "agent_id": "6998315a27eb46003c48e905",
+  "description": "Prepares final auto-fill data fields formatted for form submission after user approval",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "auto_fill_data": {
+      "full_name": "string",
+      "email": "string",
+      "phone": "string",
+      "linkedin": "string",
+      "current_title": "string",
+      "years_of_experience": "string",
+      "education": "string",
+      "skills_list": "string"
+    },
+    "cover_letter": "string",
+    "key_highlights": [
+      "string"
+    ],
+    "additional_notes": "string"
+  },
+  "example_response": {
+    "auto_fill_data": {
+      "full_name": "sample string",
+      "email": "sample string",
+      "phone": "sample string",
+      "linkedin": "sample string",
+      "current_title": "sample string",
+      "years_of_experience": "sample string",
+      "education": "sample string",
+      "skills_list": "sample string"
+    },
+    "cover_letter": "sample string",
+    "key_highlights": [
+      "sample string"
+    ],
+    "additional_notes": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

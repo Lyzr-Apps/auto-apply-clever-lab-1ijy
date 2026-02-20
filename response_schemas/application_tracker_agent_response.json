@@ -1,0 +1,44 @@
+{
+  "agent_name": "Application Tracker Agent",
+  "agent_id": "6998315a9001d9f46a0ef2cb",
+  "description": "Analyzes and summarizes application history, provides status insights, identifies follow-up opportunities",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "total_applications": "number",
+    "average_fit_score": "number",
+    "status_breakdown": {
+      "applied": "number",
+      "follow_up": "number",
+      "interview": "number",
+      "rejected": "number"
+    },
+    "follow_up_recommendations": [
+      "string"
+    ],
+    "pattern_analysis": "string",
+    "weekly_trend": "string",
+    "actionable_suggestions": [
+      "string"
+    ]
+  },
+  "example_response": {
+    "total_applications": 0,
+    "average_fit_score": 0,
+    "status_breakdown": {
+      "applied": 0,
+      "follow_up": 0,
+      "interview": 0,
+      "rejected": 0
+    },
+    "follow_up_recommendations": [
+      "sample string"
+    ],
+    "pattern_analysis": "sample string",
+    "weekly_trend": "sample string",
+    "actionable_suggestions": [
+      "sample string"
+    ]
+  }
+}
